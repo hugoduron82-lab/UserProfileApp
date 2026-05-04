@@ -1,20 +1,44 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import React from 'react';
+import { SafeAreaView, ScrollView, StyleSheet } from 'react-native';
+import UserProfile from './components/UserProfile';
+
+// Arreglo de usuarios (cada uno cumple la misma estructura)
+const usuarios = [
+  {
+    nombre: 'Ana García',
+    edad: 28,
+    ciudad: 'Madrid',
+    ocupacion: 'Diseñadora UI/UX',
+  },
+  {
+    nombre: 'Carlos López',
+    edad: 34,
+    ciudad: 'Barcelona',
+    ocupacion: 'Desarrollador React',
+  },
+  {
+    nombre: 'María Fernández',
+    edad: 25,
+    ciudad: 'Valencia',
+    ocupacion: 'Estudiante',
+  },
+];
 
 export default function App() {
   return (
-    <View style={styles.container}>
-      <Text>Open up App.tsx to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <SafeAreaView style={styles.container}>
+      <ScrollView>
+        {usuarios.map((usuario, index) => (
+          <UserProfile key={index} user={usuario} />
+        ))}
+      </ScrollView>
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
+    backgroundColor: '#f0f0f0',
   },
 });
